@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSA - Portafolio de Soluciones Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: #0a0e27;
+        }
+
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #64c8ff 0%, #00d4ff 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0a0e27;
+            font-size: 20px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 40px;
+            transition: color 0.3s;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #64c8ff;
+        }
+
+        main {
+            margin-top: 70px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+            padding: 80px 40px;
+            border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(100, 200, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, #64c8ff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #aaa;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-illustration {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-illustration svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 20px 40px rgba(100, 200, 255, 0.2));
+        }
+
+        .greeting-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 255, 100, 0.1);
+            border: 1px solid rgba(0, 255, 100, 0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            width: fit-content;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .greeting-badge span {
+            font-size: 12px;
+            color: #00ff64;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-text h1 {
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .hero-text p {
+            animation: slideInLeft 0.8s ease-out 0.4s both;
+        }
+
+        .btn {
+            animation: slideInLeft 0.8s ease-out 0.6s both;
+        }
+
+        .hero-illustration {
+            animation: slideInRight 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #64c8ff 0%, #00d4ff 100%);
+            color: #0a0e27;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(100, 200, 255, 0.3);
+        }
+
+        .projects {
+            padding: 100px 40px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 70px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+        }
+
+        .project-card {
+            position: relative;
+            cursor: pointer;
+            height: 400px;
+        }
+
+        .project-image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent 60%);
+        }
+
+        .project-image.inmobiliaria {
+            background-image: url('https://i.imgur.com/s1uPffG.png');
+        }
+
+        .project-image.joyas {
+            background-image: url('https://i.imgur.com/EfmbPs4.png');
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 39, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.1) rotateZ(2deg);
+        }
+
+        .project-overlay h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .project-overlay p {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-features {
+            list-style: none;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .project-features li {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .project-features li:before {
+            content: "→ ";
+            color: #64c8ff;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #64c8ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-link:hover {
+            color: #00d4ff;
+            transform: translateX(5px);
+        }
+
+        .about {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.03) 0%, rgba(0, 212, 255, 0.03) 100%);
+            border-top: 1px solid rgba(100, 200, 255, 0.1);
+            border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #bbb;
+            text-align: justify;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .service-item {
+            padding: 25px;
+            background: rgba(100, 200, 255, 0.05);
+            border-radius: 4px;
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            background: rgba(100, 200, 255, 0.1);
+            border-color: rgba(100, 200, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .service-item h4 {
+            color: #64c8ff;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .service-item p {
+            font-size: 14px;
+            color: #999;
+            margin: 0;
+        }
+
+        .technologies {
+            padding: 100px 40px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .tech-logo {
+        height: 50px;
+        width: 50px;
+        object-fit: contain;
+        margin-bottom: 15px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        transition: transform 0.3s;
+        flex-shrink: 0;
+    }
+
+        .tech-card:hover .tech-logo {
+            transform: scale(1.1);
+        }
+
+        .hosting-logo {
+            height: 60px;
+            width: 60px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .hosting-card:hover .hosting-logo {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .tech-card {
+            padding: 35px 25px;
+            background: rgba(100, 200, 255, 0.05);
+            border-radius: 4px;
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-height: 250px;
+        }
+
+        .tech-card:hover {
+            background: rgba(100, 200, 255, 0.15);
+            border-color: rgba(100, 200, 255, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(100, 200, 255, 0.2);
+        }
+
+        .tech-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .tech-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #64c8ff;
+            letter-spacing: 1px;
+        }
+
+        .tech-card p {
+            font-size: 14px;
+            color: #999;
+            margin: 0;
+        }
+
+        .hostings {
+            padding: 100px 40px;
+            background: rgba(100, 200, 255, 0.02);
+            border-top: 1px solid rgba(100, 200, 255, 0.1);
+            border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+        }
+
+        .hostings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .hosting-card {
+            padding: 40px 30px;
+            background: rgba(100, 200, 255, 0.08);
+            border-radius: 4px;
+            border: 1px solid rgba(100, 200, 255, 0.15);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-height: 280px;
+        }
+
+        .hosting-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100, 200, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .hosting-card:hover {
+            background: rgba(100, 200, 255, 0.12);
+            border-color: rgba(100, 200, 255, 0.4);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(100, 200, 255, 0.25);
+        }
+
+        .hosting-card:hover::before {
+            opacity: 1;
+        }
+
+        .hosting-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .hosting-card:hover .hosting-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .hosting-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #00d4ff;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .hosting-card p {
+            font-size: 14px;
+            color: #aaa;
+            margin: 0;
+        }
+
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            color: #888;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(100, 200, 255, 0.1);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+                min-height: auto;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .hero-illustration {
+                height: 300px;
+            }
+
+            nav a {
+                margin-left: 20px;
+                font-size: 12px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .project-card {
+                height: 300px;
+            }
+
+            .projects {
+                padding: 60px 20px;
+            }
+
+            .about {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <div class="logo-placeholder">W</div>
+                    <span>WebSA</span>
+                </div>
+                <div>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#proyectos">Proyectos</a>
+                    <a href="#nosotros">Nosotros</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="greeting-badge">
+                            <span>👋 Hola, Bienvenido</span>
+                        </div>
+                        <h1>Transformamos <span>Tus Ideas</span> En Soluciones Web <span>Profesionales</span></h1>
+                        <p>Somos WebSA, especialistas en crear sitios web modernos, funcionales y escalables. Desde plataformas inmobiliarias hasta tiendas online, llevamos tu negocio al siguiente nivel digital.</p>
+                        <a href="#proyectos" class="btn">Explorar Trabajos</a>
+                    </div>
+                    <div class="hero-illustration">
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="80" r="2" fill="#64c8ff" opacity="0.6"/>
+                            <circle cx="350" cy="120" r="1.5" fill="#64c8ff" opacity="0.4"/>
+                            <circle cx="100" cy="350" r="1.5" fill="#64c8ff" opacity="0.5"/>
+                            <circle cx="350" cy="300" r="2" fill="#64c8ff" opacity="0.6"/>
+                            <circle cx="30" cy="200" r="1" fill="#64c8ff" opacity="0.4"/>
+                            
+                            <rect x="80" y="150" width="240" height="140" rx="10" fill="#1a2b3d" stroke="#64c8ff" stroke-width="3"/>
+                            <rect x="90" y="160" width="220" height="110" fill="#0a1929" stroke="#64c8ff" stroke-width="2"/>
+                            <ellipse cx="200" cy="310" rx="130" ry="20" fill="#0f1d2d"/>
+                            
+                            <line x1="110" y1="180" x2="290" y2="180" stroke="#64c8ff" stroke-width="2" opacity="0.7"/>
+                            <line x1="110" y1="200" x2="290" y2="200" stroke="#00ff64" stroke-width="2" opacity="0.7"/>
+                            <line x1="110" y1="220" x2="230" y2="220" stroke="#64c8ff" stroke-width="2" opacity="0.7"/>
+                            <line x1="110" y1="240" x2="250" y2="240" stroke="#64c8ff" stroke-width="2" opacity="0.7"/>
+                            
+                            <g opacity="0.8" transform="translate(320, 200)">
+                                <rect x="0" y="0" width="50" height="50" rx="8" fill="none" stroke="#64c8ff" stroke-width="2"/>
+                                <line x1="10" y1="15" x2="30" y2="35" stroke="#64c8ff" stroke-width="2"/>
+                                <line x1="30" y1="15" x2="10" y2="35" stroke="#64c8ff" stroke-width="2"/>
+                            </g>
+                            
+                            <g opacity="0.8" transform="translate(20, 250)">
+                                <path d="M 5 5 L 45 5 L 45 35 L 25 35 L 15 45 L 15 35 L 5 35 Z" fill="none" stroke="#00ff64" stroke-width="2"/>
+                                <line x1="12" y1="15" x2="38" y2="15" stroke="#00ff64" stroke-width="1.5"/>
+                                <line x1="12" y1="23" x2="38" y2="23" stroke="#00ff64" stroke-width="1.5"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="proyectos">
+            <div class="container">
+                <h2 class="section-title">NUESTROS PROYECTOS</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <div class="project-image inmobiliaria"></div>
+                            <div class="project-overlay">
+                                <h3>Asesoramiento Inmobiliario</h3>
+                                <p>Plataforma integral de consultoría inmobiliaria con gestión de propiedades y búsqueda avanzada.</p>
+                                <ul class="project-features">
+                                    <li>Catálogo dinámico</li>
+                                    <li>Búsqueda avanzada</li>
+                                    <li>Cálculos de financiamiento</li>
+                                    <li>Contacto con asesores</li>
+                                    <li>Documentos legales</li>
+                                    <li>Información detallada</li>
+                                </ul>
+                                <a href="#" class="project-link">Ver Más →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <div class="project-image joyas"></div>
+                            <div class="project-overlay">
+                                <h3>Venta de Joyas Artesanales</h3>
+                                <p>E-commerce especializado en joyería artesanal con diseños únicos y tienda online segura.</p>
+                                <ul class="project-features">
+                                    <li>Galería visual premium</li>
+                                    <li>Carrito de compras</li>
+                                    <li>Múltiples pagos</li>
+                                    <li>Historias de diseño</li>
+                                    <li>Sistema de reseñas</li>
+                                    <li>Envíos seguros</li>
+                                </ul>
+                                <a href="#" class="project-link">Ver Más →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="technologies">
+            <div class="container">
+                <h2 class="section-title">TECNOLOGÍAS UTILIZADAS</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Figma-logo.svg/1667px-Figma-logo.svg.png" alt="Figma" class="tech-logo">
+                        <h3>Figma</h3>
+                        <p>Diseño y prototipado</p>
+                    </div>
+                    <div class="tech-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/512px-HTML5_logo_and_wordmark.svg.png" alt="HTML" class="tech-logo">
+                        <h3>HTML</h3>
+                        <p>Estructura web</p>
+                    </div>
+                    <div class="tech-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="CSS" class="tech-logo">
+                        <h3>CSS</h3>
+                        <p>Estilos y animaciones</p>
+                    </div>
+                    <div class="tech-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" alt="JavaScript" class="tech-logo">
+                        <h3>JavaScript</h3>
+                        <p>Interactividad y lógica</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hostings">
+            <div class="container">
+                <h2 class="section-title">PLATAFORMAS NO-CODE</h2>
+                <div class="hostings-grid">
+                    <div class="hosting-card">
+                        <img src="https://cdn.prod.website-files.com/5e6aa3e3f001fae105b8e1e7/6243c7b16c08567294aba5cf_Bubble-logo.png" alt="Bubble" class="hosting-logo">
+                        <h3>Bubble</h3>
+                        <p>Aplicaciones web sin código</p>
+                    </div>
+                    <div class="hosting-card">
+                        <img src="https://cdn.worldvectorlogo.com/logos/hostinger.svg" alt="Hostinger" class="hosting-logo">
+                        <h3>Hostinger</h3>
+                        <p>Hosting y dominios</p>
+                    </div>
+                    <div class="hosting-card">
+                        <img src="https://cdn.worldvectorlogo.com/logos/flutter-logo.svg" alt="FlutterFlow" class="hosting-logo">
+                        <h3>FlutterFlow</h3>
+                        <p>Aplicaciones mobile y web</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="nosotros">
+            <div class="container">
+                <div class="about-content">
+                    <h2 class="section-title">SOBRE WEBSA</h2>
+                    <p>
+                        WebSA es una empresa especializada en el desarrollo y diseño de soluciones web profesionales. 
+                        Nos dedicamos a crear plataformas digitales que combinan estética moderna con funcionalidad excepcional, 
+                        ofreciendo resultados medibles y escalables.
+                    </p>
+                    <p>
+                        Nuestro enfoque se centra en entender los objetivos específicos de cada cliente para diseñar soluciones 
+                        personalizadas que no solo cumplan expectativas, sino que las superen. Utilizamos las últimas tecnologías 
+                        y mejores prácticas de la industria para garantizar proyectos de calidad superior.
+                    </p>
+                    
+                    <div class="services">
+                        <div class="service-item">
+                            <h4>💻 Diseño Web</h4>
+                            <p>Interfaces modernas y responsivas</p>
+                        </div>
+                        <div class="service-item">
+                            <h4>⚙️ Desarrollo</h4>
+                            <p>Código optimizado y eficiente</p>
+                        </div>
+                        <div class="service-item">
+                            <h4>🔍 SEO</h4>
+                            <p>Optimización para buscadores</p>
+                        </div>
+                        <div class="service-item">
+                            <h4>📱 Responsive</h4>
+                            <p>Compatible con todos los dispositivos</p>
+                        </div>
+                        <div class="service-item">
+                            <h4>🛒 E-Commerce</h4>
+                            <p>Tiendas online profesionales</p>
+                        </div>
+                        <div class="service-item">
+                            <h4>📊 Analytics</h4>
+                            <p>Seguimiento y métricas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 WebSA - Soluciones Web Profesionales. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
