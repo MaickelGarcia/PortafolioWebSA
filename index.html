@@ -11,6 +11,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
@@ -64,13 +68,6 @@
             font-size: 20px;
         }
 
-        .logo img {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            object-fit: cover;
-        }
-
         nav a {
             color: #ccc;
             text-decoration: none;
@@ -79,6 +76,7 @@
             font-size: 14px;
             text-transform: uppercase;
             letter-spacing: 1px;
+            cursor: pointer;
         }
 
         nav a:hover {
@@ -371,6 +369,148 @@
             transform: translateX(5px);
         }
 
+        .technologies {
+            padding: 100px 40px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .tech-logo {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .tech-card:hover .tech-logo {
+            transform: scale(1.1);
+        }
+
+        .tech-card {
+            padding: 35px 25px;
+            background: rgba(100, 200, 255, 0.05);
+            border-radius: 4px;
+            border: 1px solid rgba(100, 200, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-height: 250px;
+        }
+
+        .tech-card:hover {
+            background: rgba(100, 200, 255, 0.15);
+            border-color: rgba(100, 200, 255, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(100, 200, 255, 0.2);
+        }
+
+        .tech-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #64c8ff;
+            letter-spacing: 1px;
+        }
+
+        .tech-card p {
+            font-size: 14px;
+            color: #999;
+            margin: 0;
+        }
+
+        .hostings {
+            padding: 100px 40px;
+            background: rgba(100, 200, 255, 0.02);
+            border-top: 1px solid rgba(100, 200, 255, 0.1);
+            border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+        }
+
+        .hostings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .hosting-logo {
+            height: 60px;
+            width: 60px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .hosting-card {
+            padding: 40px 30px;
+            background: rgba(100, 200, 255, 0.08);
+            border-radius: 4px;
+            border: 1px solid rgba(100, 200, 255, 0.15);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-height: 280px;
+        }
+
+        .hosting-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100, 200, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .hosting-card:hover {
+            background: rgba(100, 200, 255, 0.12);
+            border-color: rgba(100, 200, 255, 0.4);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(100, 200, 255, 0.25);
+        }
+
+        .hosting-card:hover::before {
+            opacity: 1;
+        }
+
+        .hosting-card:hover .hosting-logo {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .hosting-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #00d4ff;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .hosting-card p {
+            font-size: 14px;
+            color: #aaa;
+            margin: 0;
+        }
+
         .about {
             padding: 100px 40px;
             background: linear-gradient(135deg, rgba(100, 200, 255, 0.03) 0%, rgba(0, 212, 255, 0.03) 100%);
@@ -425,33 +565,51 @@
             margin: 0;
         }
 
-        .technologies {
+        .contact {
             padding: 100px 40px;
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+            border-top: 1px solid rgba(100, 200, 255, 0.1);
         }
 
-        .tech-grid {
+        .contact-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-description {
+            font-size: 16px;
+            color: #aaa;
+            margin-bottom: 60px;
+            line-height: 1.8;
+        }
+
+        .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
         }
 
-        .tech-logo {
-        height: 50px;
-        width: 50px;
-        object-fit: contain;
-        margin-bottom: 15px;
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
-        transition: transform 0.3s;
-        flex-shrink: 0;
-    }
-
-        .tech-card:hover .tech-logo {
-            transform: scale(1.1);
+        .contact-card {
+            padding: 40px 30px;
+            background: rgba(100, 200, 255, 0.08);
+            border-radius: 8px;
+            border: 1px solid rgba(100, 200, 255, 0.15);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
-        .hosting-logo {
+        .contact-card:hover {
+            background: rgba(100, 200, 255, 0.15);
+            border-color: rgba(100, 200, 255, 0.4);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(100, 200, 255, 0.25);
+        }
+
+        .contact-logo {
             height: 60px;
             width: 60px;
             object-fit: contain;
@@ -463,125 +621,40 @@
             flex-shrink: 0;
         }
 
-        .hosting-card:hover .hosting-logo {
+        .contact-card:hover .contact-logo {
             transform: scale(1.15) rotate(5deg);
         }
 
-        .tech-card {
-            padding: 35px 25px;
-            background: rgba(100, 200, 255, 0.05);
-            border-radius: 4px;
-            border: 1px solid rgba(100, 200, 255, 0.1);
-            text-align: center;
-            transition: all 0.3s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            max-height: 250px;
-        }
-
-        .tech-card:hover {
-            background: rgba(100, 200, 255, 0.15);
-            border-color: rgba(100, 200, 255, 0.4);
-            transform: translateY(-8px);
-            box-shadow: 0 15px 40px rgba(100, 200, 255, 0.2);
-        }
-
-        .tech-icon {
-            font-size: 48px;
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .tech-card h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
+        .contact-card h3 {
+            font-size: 22px;
             color: #64c8ff;
+            margin-bottom: 15px;
             letter-spacing: 1px;
         }
 
-        .tech-card p {
+        .contact-card p {
             font-size: 14px;
             color: #999;
-            margin: 0;
+            margin-bottom: 25px;
         }
 
-        .hostings {
-            padding: 100px 40px;
-            background: rgba(100, 200, 255, 0.02);
-            border-top: 1px solid rgba(100, 200, 255, 0.1);
-            border-bottom: 1px solid rgba(100, 200, 255, 0.1);
-        }
-
-        .hostings-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-        }
-
-        .hosting-card {
-            padding: 40px 30px;
-            background: rgba(100, 200, 255, 0.08);
+        .contact-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #64c8ff 0%, #00d4ff 100%);
+            color: #0a0e27;
+            text-decoration: none;
             border-radius: 4px;
-            border: 1px solid rgba(100, 200, 255, 0.15);
-            text-align: center;
+            font-weight: bold;
             transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            max-height: 280px;
-        }
-
-        .hosting-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(100, 200, 255, 0.1) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .hosting-card:hover {
-            background: rgba(100, 200, 255, 0.12);
-            border-color: rgba(100, 200, 255, 0.4);
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(100, 200, 255, 0.25);
-        }
-
-        .hosting-card:hover::before {
-            opacity: 1;
-        }
-
-        .hosting-icon {
-            font-size: 56px;
-            margin-bottom: 20px;
-            display: block;
-            transition: transform 0.3s;
-        }
-
-        .hosting-card:hover .hosting-icon {
-            transform: scale(1.15) rotate(5deg);
-        }
-
-        .hosting-card h3 {
-            font-size: 22px;
-            margin-bottom: 12px;
-            color: #00d4ff;
+            font-size: 13px;
+            text-transform: uppercase;
             letter-spacing: 1px;
-            font-weight: 600;
         }
 
-        .hosting-card p {
-            font-size: 14px;
-            color: #aaa;
-            margin: 0;
+        .contact-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(100, 200, 255, 0.3);
         }
 
         footer {
@@ -637,6 +710,15 @@
             .about {
                 padding: 60px 20px;
             }
+
+            .contact {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 32px;
+                margin-bottom: 50px;
+            }
         }
     </style>
 </head>
@@ -649,9 +731,10 @@
                     <span>WebSA</span>
                 </div>
                 <div>
-                    <a href="#inicio">Inicio</a>
-                    <a href="#proyectos">Proyectos</a>
-                    <a href="#nosotros">Nosotros</a>
+                    <a onclick="scrollToSection('inicio')">Inicio</a>
+                    <a onclick="scrollToSection('proyectos')">Proyectos</a>
+                    <a onclick="scrollToSection('nosotros')">Nosotros</a>
+                    <a onclick="scrollToSection('contacto')">Contacto</a>
                 </div>
             </nav>
         </div>
@@ -667,7 +750,7 @@
                         </div>
                         <h1>Transformamos <span>Tus Ideas</span> En Soluciones Web <span>Profesionales</span></h1>
                         <p>Somos WebSA, especialistas en crear sitios web modernos, funcionales y escalables. Desde plataformas inmobiliarias hasta tiendas online, llevamos tu negocio al siguiente nivel digital.</p>
-                        <a href="#proyectos" class="btn">Explorar Trabajos</a>
+                        <button class="btn" onclick="scrollToSection('proyectos')">Explorar Trabajos</button>
                     </div>
                     <div class="hero-illustration">
                         <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
@@ -843,6 +926,41 @@
                 </div>
             </div>
         </section>
+
+        <section class="contact" id="contacto">
+            <div class="container">
+                <div class="contact-content">
+                    <h2 class="section-title">CONTÁCTANOS</h2>
+                    <p class="contact-description">
+                        ¿Tienes un proyecto en mente? Nos encantaría escucharte. Puedes comunicarte con nosotros a través de WhatsApp o correo electrónico. 
+                        Estamos disponibles para responder tus preguntas y ayudarte a llevar tu negocio al siguiente nivel digital.
+                    </p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/1200px-WhatsApp.svg.png" alt="WhatsApp" class="contact-logo">
+                            <h3>WhatsApp Principal</h3>
+                            <p>Para consultas generales y proyectos</p>
+                            <a href="https://wa.me/51967675149" class="contact-link">Escribir en WhatsApp</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/1200px-WhatsApp.svg.png" alt="WhatsApp" class="contact-logo">
+                            <h3>WhatsApp Secundario</h3>
+                            <p>Para consultas generales y proyectos</p>
+                            <a href="https://wa.me/51924045842" class="contact-link">Escribir en WhatsApp</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Gmail_icon_%282020%29.svg/2560px-Gmail_icon_%282020%29.svg.png" alt="Gmail" class="contact-logo">
+                            <h3>Correo Electrónico</h3>
+                            <p>Envíanos tus detalles del proyecto</p>
+                            <a href="mailto:websa.contacto@gmail.com" class="contact-link">Enviar Correo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
@@ -850,6 +968,18 @@
             <p>&copy; 2025 WebSA - Soluciones Web Profesionales. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    </script>
 </body>
 
 </html>
